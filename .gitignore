@@ -1,0 +1,10 @@
+# Go build artifacts
+/samre
+/samre.exe
+*.test
+*.out
+
+# Editor/OS noise
+*.swp
+.DS_Store
+Thumbs.db
