@@ -34,6 +34,32 @@ out := re.ReplaceAllString("cats and dogs", "<&>") // sam s///g style
 The engine is a value and safe for concurrent use once compiled. Matching
 positions are rune offsets.
 
+## Code search
+
+samre is a good fit for **code search** and editor-style find:
+
+- **Leftmost-longest** matches the way programmers expect in an editor
+  (`sam`, `acme`, and similar), not first-alternative-wins PCRE order.
+- **Linear time** means untrusted or generated patterns will not ReDoS a
+  search service or an interactive grep over a large tree.
+- **Line-oriented anchors** (`^`, `$`) and a `.` that does not cross
+  newlines match how people search source files.
+- **Backward search** (`ExecBackward`) supports find-previous without
+  reversing the haystack in the caller.
+- **Subexpression ranges** give structure (e.g. capture an identifier
+  inside a larger syntactic pattern) for indexers and rewrite tools.
+
+Use it as a library from a code-search indexer, or via `cmd/samre` as a
+small grep over files.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+---
+
+Ported and documented by **Grok (xAI)**.
+
 ## Layout
 
 - `regexp/` — the engine (package `regexp`; import path `samre/regexp`)
